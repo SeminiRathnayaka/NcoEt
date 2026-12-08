@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+{% block title %}Contact - NCoET LMS{% endblock %}
+{% block content %}{% endblock %}
+{% block public_content %}
+<section class="page-hero">
+    <div class="section-inner">
+        <p class="eyebrow">Contact &amp; support</p>
+        <h1>We&rsquo;re here to help you get started.</h1>
+        <p class="hero-lead">Have a question about access, assignments, or using the platform? Reach out to the NCoET IT Faculty team using the details below.</p>
+    </div>
+</section>
+<section class="section">
+    <div class="section-inner">
+        <div class="contact-grid">
+            <div class="contact-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 12-9 12S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+                <h3>Location</h3>
+                <p>NCoET Kuliyapitiya<br>IT Faculty<br>Sri Lanka</p>
+            </div>
+            <div class="contact-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v16H4z" fill="none" opacity="0"/><path d="M22 6l-10 7L2 6"/><rect x="2" y="4" width="20" height="16" rx="2"/></svg></div>
+                <h3>Email</h3>
+                <p><a href="mailto:admin@ncoet.ac.lk">admin@ncoet.ac.lk</a></p>
+                <p class="muted" style="margin-top:.5rem;font-size:.88rem;">For account and platform support.</p>
+            </div>
+            <div class="contact-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+                <h3>Office hours</h3>
+                <p>Monday &ndash; Friday<br>8:30 AM &ndash; 4:30 PM</p>
+            </div>
+        </div>
+
+        <div class="split" style="margin-top:3rem; align-items:stretch;">
+            <div class="content-panel reveal">
+                <p class="eyebrow">Quick help</p>
+                <h2 style="font-family:'Source Serif 4',Georgia,serif;margin-bottom:1rem;">Common questions</h2>
+                <div class="faq-list">
+                    <div class="faq-item"><h3>How do I get an account?</h3><p>Use the <a href="{{ url_for('auth.register') }}">registration page</a> to create a student or lecturer account. Administrators can also manage accounts.</p></div>
+                    <div class="faq-item"><h3>I forgot my password.</h3><p>Please contact the system administrator at the faculty office to reset your access.</p></div>
+                    <div class="faq-item"><h3>Where do I submit assignments?</h3><p>After signing in, students can open <strong>My Courses</strong> or the dashboard to view assignments and upload submissions.</p></div>
+                </div>
+            </div>
+            <div class="split-media reveal" style="min-height:100%;">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=75" alt="Students collaborating on campus" loading="lazy" style="height:100%;min-height:360px;">
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

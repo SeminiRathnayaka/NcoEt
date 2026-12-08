@@ -1,0 +1,66 @@
+﻿{% extends "base.html" %}
+{% block title %}Enter Marks - NCoET LMS{% endblock %}
+{% block page_heading %}Marking & feedback{% endblock %}
+{% block content %}
+<div class="form-page-wrap">
+    <div class="page-header">
+        <div>
+            <p class="page-kicker">Lecturer workspace</p>
+            <h2>Enter marks &amp; feedback</h2>
+            <p>{{ assignment.title }} &middot; {{ submission.full_name }} ({{ submission.student_id }})</p>
+        </div>
+        <a href="{{ url_for('lecturer.submissions', assignment_id=assignment.id) }}" class="btn-back">Back to submissions</a>
+    </div>
+
+    <div class="content-panel" style="margin-bottom:1.25rem;">
+        <div class="details-grid">
+            <div class="detail-block">
+                <p class="detail-label">Assignment</p>
+                <p class="detail-value">{{ assignment.title }}</p>
+            </div>
+            <div class="detail-block">
+                <p class="detail-label">Student</p>
+                <p class="detail-value">{{ submission.full_name }} ({{ submission.student_id }})</p>
+            </div>
+        </div>
+    </div>
+
+    <form method="POST" class="edit-form">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            {{ form.marks.label }}
+            {{ form.marks(class="form-input") }}
+            <p class="help-text" style="margin-top:.45rem;">Maximum marks: {{ assignment.max_marks }}</p>
+            {% for error in form.marks.errors %}
+            <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            {{ form.feedback.label }}
+            {{ form.feedback(class="form-textarea", rows=5) }}
+            {% for error in form.feedback.errors %}
+            <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">{{ 'Update marks & feedback' if existing_mark else 'Save marks & feedback' }}</button>
+            <a href="{{ url_for('lecturer.submissions', assignment_id=assignment.id) }}" class="btn-view">Cancel</a>
+        </div>
+    </form>
+
+    {% if existing_mark %}
+    <div class="content-panel" style="margin-top:1.25rem;">
+        <p class="page-kicker">Current saved mark</p>
+        <h3 style="margin-bottom:.5rem;">{{ existing_mark.marks }} / {{ existing_mark.max_marks }}</h3>
+        {% if existing_mark.feedback %}
+        <p class="muted" style="margin:0;">{{ existing_mark.feedback }}</p>
+        {% else %}
+        <p class="muted" style="margin:0;">No feedback provided.</p>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

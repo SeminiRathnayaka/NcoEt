@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NCoET LMS{% endblock %}</title>
+    <meta name="description" content="NCoET Learning Management System - a modern academic platform for assignments, submissions, marking, and learning progress.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="{% if session.get('user_id') %}app-body{% else %}public-body{% endif %}">
+    <canvas id="ambient-bg" class="ambient-bg" aria-hidden="true"></canvas>
+    <div id="brand-intro" class="brand-intro" role="dialog" aria-label="Welcome to NCoET Learning Platform" aria-modal="true">
+        <div class="brand-intro-bg">
+            <span class="intro-orb intro-orb-a"></span>
+            <span class="intro-orb intro-orb-b"></span>
+        </div>
+        <div class="brand-intro-inner">
+            <p class="intro-kicker">NCoET Kuliyapitiya &middot; IT Faculty</p>
+            <div class="intro-logo-wrap">
+                <div class="intro-logo-glow"></div>
+                <div class="intro-logo-ring"></div>
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="NCoET logo" class="intro-logo">
+            </div>
+            <p class="intro-name"><span class="intro-name-main">NCoET</span> <span class="intro-name-sub">Learning Platform</span></p>
+            <p class="intro-tagline">A calmer, smarter space for academic work.</p>
+            <div class="intro-progress" aria-hidden="true"><span class="intro-progress-bar"></span></div>
+        </div>
+        <button type="button" class="intro-skip" id="introSkip" aria-label="Skip introduction">Skip</button>
+    </div>
+    <script>
+    (function () {
+        try {
+            var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var seen = sessionStorage.getItem('ncoet_intro_seen');
+            if (reduce || seen) {
+                var el = document.getElementById('brand-intro');
+                if (el) el.className += ' intro-hidden';
+            }
+        } catch (e) { /* show intro as fallback */ }
+    })();
+    </script>
+    {% if session.get('user_id') %}
+    <div class="app-shell" id="appShell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <a href="{{ url_for('auth.index') }}" class="brand-link">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="NCoET logo" class="brand-logo">
+                    <div class="brand-text">
+                        <span class="brand-name">NCoET</span>
+                        <span class="brand-sub">Learning Platform</span>
+                    </div>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main navigation">
+                <p class="nav-section-label">Workspace</p>
+                {% if session.get('role') == 'admin' %}
+                    <a class="nav-item {% if request.endpoint == 'admin.dashboard' %}active{% endif %}" href="{{ url_for('admin.dashboard') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>Overview</span></a>
+                    <a class="nav-item {% if request.endpoint in ['admin.students','admin.add_student','admin.edit_student'] %}active{% endif %}" href="{{ url_for('admin.students') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span>Students</span></a>
+                    <a class="nav-item {% if request.endpoint in ['admin.lecturers','admin.add_lecturer','admin.edit_lecturer','admin.assign_lecturer'] %}active{% endif %}" href="{{ url_for('admin.lecturers') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M4 21a8 8 0 0 1 16 0"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></span><span>Lecturers</span></a>
+                    <a class="nav-item {% if request.endpoint in ['admin.courses','admin.add_course','admin.edit_course'] %}active{% endif %}" href="{{ url_for('admin.courses') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span>Courses</span></a>
+                    <a class="nav-item {% if request.endpoint in ['admin.batches','admin.add_batch','admin.edit_batch'] %}active{% endif %}" href="{{ url_for('admin.batches') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1"/><rect x="14" y="15" width="7" height="7" rx="1"/><rect x="3" y="15" width="7" height="7" rx="1"/></svg></span><span>Batches</span></a>
+                    <a class="nav-item {% if request.endpoint in ['admin.assignments','admin.add_assignment','admin.edit_assignment'] %}active{% endif %}" href="{{ url_for('admin.assignments') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Assignments</span></a>
+                    <a class="nav-item {% if request.endpoint == 'admin.submissions' %}active{% endif %}" href="{{ url_for('admin.submissions') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span><span>Submissions</span></a>
+                    <a class="nav-item {% if request.endpoint in ['admin.reports','admin.export_report'] %}active{% endif %}" href="{{ url_for('admin.reports') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></span><span>Reports</span></a>
+                {% elif session.get('role') == 'lecturer' %}
+                    <a class="nav-item {% if request.endpoint == 'lecturer.dashboard' %}active{% endif %}" href="{{ url_for('lecturer.dashboard') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>Overview</span></a>
+                    <a class="nav-item {% if request.endpoint == 'lecturer.courses' %}active{% endif %}" href="{{ url_for('lecturer.courses') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span>My Courses</span></a>
+                    <a class="nav-item {% if request.endpoint in ['lecturer.assignments','lecturer.create_assignment','lecturer.edit_assignment','lecturer.submissions','lecturer.enter_marks'] %}active{% endif %}" href="{{ url_for('lecturer.assignments') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span><span>Assignments</span></a>
+                {% elif session.get('role') == 'student' %}
+                    <a class="nav-item {% if request.endpoint == 'student.dashboard' %}active{% endif %}" href="{{ url_for('student.dashboard') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span><span>Overview</span></a>
+                    <a class="nav-item {% if request.endpoint == 'student.courses' %}active{% endif %}" href="{{ url_for('student.courses') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg></span><span>My Courses</span></a>
+                    <a class="nav-item {% if request.endpoint in ['student.submit_assignment'] %}active{% endif %}" href="{{ url_for('student.courses') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></span><span>Submit Work</span></a>
+                    <a class="nav-item {% if request.endpoint == 'student.marks' %}active{% endif %}" href="{{ url_for('student.marks') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span>Grades &amp; Feedback</span></a>
+                {% endif %}
+            </nav>
+
+            <div class="sidebar-foot">
+                <div class="sidebar-user">
+                    <div class="avatar">{{ (session.get('username') or 'U')[:1]|upper }}</div>
+                    <div class="sidebar-user-meta">
+                        <span class="sidebar-user-name">{{ session.get('username') }}</span>
+                        <span class="sidebar-user-role">{{ session.get('role')|capitalize }}</span>
+                    </div>
+                </div>
+                <a class="nav-item nav-item-muted" href="{{ url_for('auth.logout') }}"><span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Sign out</span></a>
+            </div>
+        </aside>
+
+        <div class="app-main">
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-nav-toggle" id="mobileNavToggle" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </button>
+                    <div class="topbar-context">
+                        <p class="topbar-eyebrow">NCoET Kuliyapitiya &middot; IT Faculty</p>
+                        <p class="topbar-title">{% block page_heading %}Learning Workspace{% endblock %}</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <span class="role-pill role-pill-{{ session.get('role') }}">{{ session.get('role')|capitalize }} portal</span>
+                    <div class="topbar-avatar" title="{{ session.get('username') }}">{{ (session.get('username') or 'U')[:1]|upper }}</div>
+                </div>
+            </header>
+
+            <main class="page-content">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        <div class="flash-stack">
+                        {% for category, message in messages %}
+                            <div class="flash-message {{ category }}" role="alert">
+                                <span class="flash-dot"></span>
+                                <span class="flash-text">{{ message }}</span>
+                            </div>
+                        {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                {% block content %}{% endblock %}
+            </main>
+
+            <footer class="app-footer">
+                <span>&copy; NCoET Kuliyapitiya IT Faculty &middot; Student Practicum &amp; Assignment Repository</span>
+                <span class="footer-muted">Built for focused academic work</span>
+            </footer>
+        </div>
+        <button class="sidebar-overlay" id="sidebarOverlay" type="button" aria-label="Close menu"></button>
+    </div>
+    {% else %}
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="{{ url_for('auth.index') }}" class="brand-link brand-link-light">
+                <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="NCoET logo" class="brand-logo">
+                <div class="brand-text">
+                    <span class="brand-name">NCoET</span>
+                    <span class="brand-sub">Learning Platform</span>
+                </div>
+            </a>
+            <button class="mobile-nav-toggle mobile-nav-toggle-light" id="publicNavToggle" type="button" aria-label="Open menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+            <nav class="site-nav" id="publicNav" aria-label="Primary">
+                <a href="{{ url_for('auth.index') }}" class="site-nav-link {% if request.endpoint == 'auth.index' %}active{% endif %}">Home</a>
+                <a href="{{ url_for('auth.about') }}" class="site-nav-link {% if request.endpoint == 'auth.about' %}active{% endif %}">About</a>
+                <a href="{{ url_for('auth.contact') }}" class="site-nav-link {% if request.endpoint == 'auth.contact' %}active{% endif %}">Contact</a>
+                <a href="{{ url_for('auth.login') }}" class="site-nav-link {% if request.endpoint == 'auth.login' %}active{% endif %}">Sign in</a>
+                <a href="{{ url_for('auth.register') }}" class="btn-primary btn-small">Get started</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="public-main">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-stack flash-stack-public">
+                {% for category, message in messages %}
+                    <div class="flash-message {{ category }}" role="alert">
+                        <span class="flash-dot"></span>
+                        <span class="flash-text">{{ message }}</span>
+                    </div>
+                {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        {% block public_content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="footer-brand">
+                <div class="brand-link brand-link-light">
+                    <img src="{{ url_for('static', filename='images/logo.jpg') }}" alt="NCoET logo" class="brand-logo">
+                    <div class="brand-text">
+                        <span class="brand-name">NCoET</span>
+                        <span class="brand-sub">Learning Platform</span>
+                    </div>
+                </div>
+                <p class="footer-tagline">A modern academic workspace for students, lecturers, and administrators at NCoET Kuliyapitiya IT Faculty.</p>
+            </div>
+            <div class="footer-cols">
+                <div class="footer-col">
+                    <p class="footer-heading">Platform</p>
+                    <a href="{{ url_for('auth.index') }}">Home</a>
+                    <a href="{{ url_for('auth.about') }}">About</a>
+                    <a href="{{ url_for('auth.contact') }}">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Access</p>
+                    <a href="{{ url_for('auth.login') }}">Sign in</a>
+                    <a href="{{ url_for('auth.register') }}">Create account</a>
+                </div>
+                <div class="footer-col">
+                    <p class="footer-heading">Focus</p>
+                    <span>Assignments</span>
+                    <span>Submissions</span>
+                    <span>Feedback &amp; marks</span>
+                </div>
+            </div>
+        </div>
+        <div class="site-footer-bottom">
+            <span>&copy; NCoET Kuliyapitiya IT Faculty. All rights reserved.</span>
+            <span>Student Practicum &amp; Assignment Repository</span>
+        </div>
+    </footer>
+    {% endif %}
+
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>
+
+
+

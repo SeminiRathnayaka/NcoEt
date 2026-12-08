@@ -1,0 +1,45 @@
+﻿{% extends "base.html" %}
+{% block title %}My Courses - NCoET LMS{% endblock %}
+{% block page_heading %}My courses{% endblock %}
+{% block content %}
+<div class="student-courses">
+    <div class="page-header">
+        <div>
+            <p class="page-kicker">Student workspace</p>
+            <h2>My courses &amp; assignments</h2>
+            <p>Browse your active assignments and submit your work.</p>
+        </div>
+        <a href="{{ url_for('student.dashboard') }}" class="btn-back">Back to overview</a>
+    </div>
+
+    {% if assignments %}
+    <div class="assignments-grid">
+        {% for assignment in assignments %}
+        <div class="assignment-card">
+            <div class="assignment-header">
+                <div>
+                    <p class="page-kicker" style="margin-bottom:.25rem;">{{ assignment.course_code }}</p>
+                    <h3>{{ assignment.course_name }}</h3>
+                </div>
+                <span class="badge {% if assignment.status == 'active' %}badge-active{% else %}badge-inactive{% endif %}">
+                    {{ assignment.status }}
+                </span>
+            </div>
+            <div class="assignment-deadline">
+                <p><strong style="color:var(--ink);">Assignment:</strong> {{ assignment.title }}</p>
+                <p><strong style="color:var(--ink);">Deadline:</strong> {{ assignment.deadline }}</p>
+                <p><strong style="color:var(--ink);">Your submissions:</strong> {{ assignment.my_submission_count }}</p>
+            </div>
+            <div class="assignment-actions" style="align-items:flex-start; margin-top:1rem;">
+                <a href="{{ url_for('student.submit_assignment', assignment_id=assignment.id) }}" class="btn-submit">
+                    {{ 'Resubmit work' if assignment.my_submission_count else 'Submit assignment' }}
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No assignments available for your batch yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

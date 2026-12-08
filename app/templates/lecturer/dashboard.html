@@ -1,0 +1,79 @@
+﻿{% extends "base.html" %}
+{% block title %}Lecturer Dashboard - NCoET LMS{% endblock %}
+{% block page_heading %}Lecturer overview{% endblock %}
+{% block content %}
+<div class="lecturer-dashboard">
+    <div class="welcome-banner reveal">
+        <div>
+            <p class="banner-kicker">Lecturer workspace</p>
+            <h2>Welcome back, {{ lecturer_full_name.split(' ')[0] if lecturer_full_name else lecturer_full_name }}.</h2>
+            <p>Manage your assignments, review submissions, and keep marking on track.</p>
+            <div class="banner-meta">
+                <span class="banner-chip">ID: {{ lecturer_id }}</span>
+                <span class="banner-chip">{{ total_courses }} assigned course{{ '' if total_courses == 1 else 's' }}</span>
+            </div>
+        </div>
+        <div>
+            <a href="{{ url_for('lecturer.create_assignment') }}" class="btn-primary btn-light">Create assignment</a>
+        </div>
+    </div>
+
+    <div class="stat-cards">
+        <div class="stat-card navy-card">
+            <div class="stat-value">{{ total_courses }}</div>
+            <div class="stat-label">Assigned courses</div>
+        </div>
+        <div class="stat-card mint-card">
+            <div class="stat-value">{{ assignments|length }}</div>
+            <div class="stat-label">Total assignments</div>
+        </div>
+        <div class="stat-card dark-mint-card">
+            <div class="stat-value">{{ pending_marking }}</div>
+            <div class="stat-label">Pending marking</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ completed_marking }}</div>
+            <div class="stat-label">Completed marking</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div>
+            <p class="page-kicker">Your assignments</p>
+            <h2>Assignment overview</h2>
+        </div>
+        <a href="{{ url_for('lecturer.assignments') }}" class="btn-view">Manage all assignments</a>
+    </div>
+
+    <div class="assignments-list">
+        {% for a in assignments %}
+        <div class="assignment-item">
+            <div class="assignment-info">
+                <h3>{{ a.title }}</h3>
+                <p>{{ a.course_code }} &middot; {{ a.course_name }}</p>
+                <div class="meta-row">
+                    <span class="meta-chip">Batch: {{ a.batch_name or 'All batches' }}</span>
+                    <span class="meta-chip">Deadline: {{ a.deadline }}</span>
+                    <span class="meta-chip">Status: {{ a.status }}</span>
+                </div>
+            </div>
+            <div class="assignment-stats">
+                <p><strong style="color:var(--ink);">{{ a.total_submissions }}</strong> submissions</p>
+                <p><strong style="color:var(--ink);">{{ a.marked_count }}</strong> marked</p>
+                {% if a.pending_count > 0 %}
+                <span class="late-badge">{{ a.pending_count }} pending</span>
+                {% else %}
+                <span class="status-complete">Up to date</span>
+                {% endif %}
+            </div>
+            <div class="assignment-actions">
+                <a href="{{ url_for('lecturer.submissions', assignment_id=a.id) }}" class="btn-view">View submissions</a>
+                <a href="{{ url_for('lecturer.edit_assignment', assignment_id=a.id) }}" class="btn-edit">Edit</a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-state">No assignments yet. <a href="{{ url_for('lecturer.create_assignment') }}">Create your first assignment</a>.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

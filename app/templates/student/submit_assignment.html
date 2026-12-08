@@ -1,0 +1,68 @@
+﻿{% extends "base.html" %}
+{% block title %}Submit Assignment - NCoET LMS{% endblock %}
+{% block page_heading %}Submit assignment{% endblock %}
+{% block content %}
+<div class="submit-assignment form-page-wrap">
+    <div class="page-header">
+        <div>
+            <p class="page-kicker">Student workspace</p>
+            <h2>Submit your work</h2>
+            <p>Upload your assignment file. You can resubmit if you need to update your work.</p>
+        </div>
+        <a href="{{ url_for('student.dashboard') }}" class="btn-back">Back to overview</a>
+    </div>
+
+    <div class="content-panel" style="margin-bottom:1.25rem;">
+        <div class="details-grid">
+            <div class="detail-block">
+                <p class="detail-label">Assignment</p>
+                <p class="detail-value">{{ assignment.title }}</p>
+            </div>
+            <div class="detail-block">
+                <p class="detail-label">Course</p>
+                <p class="detail-value">{{ assignment.course_code }} - {{ assignment.course_name }}</p>
+            </div>
+            <div class="detail-block">
+                <p class="detail-label">Deadline</p>
+                <p class="detail-value {% if assignment.is_overdue %}deadline-overdue{% endif %}">{{ assignment.deadline }}{% if assignment.is_overdue %} (Overdue){% endif %}</p>
+            </div>
+            <div class="detail-block">
+                <p class="detail-label">Submission rules</p>
+                <p class="detail-value">Allowed: {{ assignment.file_types }} &middot; Max {{ assignment.max_file_size }} MB</p>
+            </div>
+        </div>
+    </div>
+
+    {% if assignment.is_overdue %}
+    <div class="flash-message warning" style="margin-bottom:1.25rem;"><span class="flash-dot"></span><span class="flash-text">The deadline has passed. You can still submit, but this upload will be marked as late.</span></div>
+    {% endif %}
+
+    <form method="POST" enctype="multipart/form-data" class="edit-form">
+        {{ form.hidden_tag() }}
+        <div class="form-group">
+            <label for="file">{{ form.file.label.text }}</label>
+            {{ form.file(class="form-input") }}
+            <p class="help-text" style="margin-top:.5rem;">Accepted formats: {{ assignment.file_types }}. Maximum file size: {{ assignment.max_file_size }} MB.</p>
+            {% for error in form.file.errors %}
+            <p class="field-error">{{ error }}</p>
+            {% endfor %}
+        </div>
+        <div class="form-actions">
+            <button type="submit" class="btn-submit">Upload submission</button>
+            <a href="{{ url_for('student.dashboard') }}" class="btn-view">Cancel</a>
+        </div>
+    </form>
+
+    {% if existing %}
+    <div class="content-panel" style="margin-top:1.25rem;">
+        <p class="page-kicker">Previous submission</p>
+        <h3 style="margin-bottom:.75rem;">Version {{ existing.version }}</h3>
+        <p class="muted">Submitted: {{ existing.submission_date_text }}</p>
+        {% if existing.is_late %}<p class="late-warning" style="margin-top:.4rem;">This version was submitted late.</p>{% endif %}
+        <div style="margin-top:1rem;">
+            <a href="{{ url_for('student.download_file', filename=existing.file_path) }}" class="btn-download">Download previous version</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,31 @@
+﻿{% extends "base.html" %}
+{% block title %}My Courses - NCoET LMS{% endblock %}
+{% block page_heading %}My courses{% endblock %}
+{% block content %}
+<div class="lecturer-courses">
+    <div class="page-header">
+        <div>
+            <p class="page-kicker">Lecturer workspace</p>
+            <h2>My courses</h2>
+            <p>You are assigned to {{ total_courses }} course{{ '' if total_courses == 1 else 's' }}.</p>
+        </div>
+        <a href="{{ url_for('lecturer.assignments') }}" class="btn-view">View assignments</a>
+    </div>
+
+    {% if courses %}
+    <div class="courses-list">
+        {% for c in courses %}
+        <div class="course-item">
+            <div>
+                <a href="{{ url_for('lecturer.assignments') }}" class="course-link">{{ c.course_code }} - {{ c.course_name }}</a>
+                <p class="muted" style="margin:.25rem 0 0; font-size:.86rem;">Assigned to you</p>
+            </div>
+            <span>{{ c.lecturer_name }}</span>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-state">No courses assigned yet. Ask an administrator to assign you to a course.</p>
+    {% endif %}
+</div>
+{% endblock %}

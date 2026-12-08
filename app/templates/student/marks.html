@@ -1,0 +1,44 @@
+﻿{% extends "base.html" %}
+{% block title %}My Marks - NCoET LMS{% endblock %}
+{% block page_heading %}Grades & feedback{% endblock %}
+{% block content %}
+<div class="student-marks">
+    <div class="page-header">
+        <div>
+            <p class="page-kicker">Student workspace</p>
+            <h2>My marks &amp; feedback</h2>
+            <p>Review your results and lecturer feedback for marked submissions.</p>
+        </div>
+        <a href="{{ url_for('student.dashboard') }}" class="btn-back">Back to overview</a>
+    </div>
+
+    {% if marks_list %}
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Assignment</th>
+                    <th>Course</th>
+                    <th>Marks</th>
+                    <th>Feedback</th>
+                    <th>Marked on</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in marks_list %}
+                <tr>
+                    <td><strong style="color:var(--ink);">{{ m.assignment_title }}</strong></td>
+                    <td>{{ m.course_code }} - {{ m.course_name }}</td>
+                    <td><span class="meta-chip" style="background:#eaf5f2;color:var(--teal-dark);border-color:#d5e8e2;">{{ m.marks }} / {{ m.max_marks }}</span></td>
+                    <td>{{ m.feedback or 'No feedback provided yet.' }}</td>
+                    <td>{{ m.marked_at_text }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="empty-state">No marks or feedback available yet. When your lecturer marks a submission, it will appear here.</p>
+    {% endif %}
+</div>
+{% endblock %}

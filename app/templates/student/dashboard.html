@@ -1,0 +1,107 @@
+﻿{% extends "base.html" %}
+{% block title %}Student Dashboard - NCoET LMS{% endblock %}
+{% block page_heading %}Student overview{% endblock %}
+{% block content %}
+<div class="student-dashboard">
+    <div class="welcome-banner reveal">
+        <div>
+            <p class="banner-kicker">Student workspace</p>
+            <h2>Welcome back, {{ student.full_name.split(' ')[0] if student.full_name else student.full_name }}.</h2>
+            <p>Stay on track with your assignments, submissions, and feedback.</p>
+            <div class="banner-meta">
+                <span class="banner-chip">ID: {{ student.student_id }}</span>
+                {% if student.batch %}<span class="banner-chip">Batch: {{ student.batch }}</span>{% endif %}
+            </div>
+        </div>
+        <div>
+            <a href="{{ url_for('student.courses') }}" class="btn-primary btn-light">View my courses</a>
+        </div>
+    </div>
+
+    <div class="stat-cards">
+        <div class="stat-card navy-card">
+            <div class="stat-value">{{ assignments|length }}</div>
+            <div class="stat-label">Active assignments</div>
+        </div>
+        <div class="stat-card mint-card">
+            <div class="stat-value">{{ submissions|length }}</div>
+            <div class="stat-label">Submissions made</div>
+        </div>
+        <div class="stat-card dark-mint-card">
+            <div class="stat-value">{{ marks|length }}</div>
+            <div class="stat-label">Marked results</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-value">{{ assignments|selectattr('has_submitted')|list|length }}/{{ assignments|length }}</div>
+            <div class="stat-label">Assignments submitted</div>
+        </div>
+    </div>
+
+    <div class="section-header">
+        <div>
+            <p class="page-kicker">Your workload</p>
+            <h2>Assignments &amp; deadlines</h2>
+        </div>
+        <a href="{{ url_for('student.courses') }}" class="btn-view">View all courses</a>
+    </div>
+    <div class="deadlines-list">
+        {% for assignment in assignments %}
+        <div class="assignment-item {% if assignment.remaining == 'Overdue' %}overdue{% endif %}">
+            <div class="assignment-info">
+                <h3>{{ assignment.assignment_title }}</h3>
+                <p>{{ assignment.course_code }} &middot; {{ assignment.course_name }}</p>
+                <div class="meta-row">
+                    <span class="meta-chip">Deadline: {{ assignment.deadline }}</span>
+                    <span class="meta-chip">{{ 'Submitted' if assignment.has_submitted else 'Not submitted' }}</span>
+                </div>
+            </div>
+            <div class="deadline-info">
+                <p class="{% if assignment.remaining == 'Overdue' %}deadline-overdue{% else %}deadline-active{% endif %}"
+                   data-deadline="{{ assignment.deadline_dt.isoformat() if assignment.deadline_dt else '' }}"
+                   data-countdown>
+                    {{ assignment.remaining }}
+                </p>
+                <a href="{{ url_for('student.submit_assignment', assignment_id=assignment.id) }}" class="btn-submit">
+                    {{ 'Resubmit' if assignment.has_submitted else 'Submit work' }}
+                </a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-state">No active assignments for your batch right now. When lecturers publish assignments, they’ll appear here.</p>
+        {% endfor %}
+    </div>
+
+    <div class="section-header">
+        <div>
+            <p class="page-kicker">History</p>
+            <h2>Recent submissions</h2>
+        </div>
+        <a href="{{ url_for('student.marks') }}" class="btn-view">View marks &amp; feedback</a>
+    </div>
+    <div class="submissions-list">
+        {% for submission in submissions %}
+        <div class="submission-item">
+            <div class="submission-info">
+                <p><strong>{{ submission.assignment_title }}</strong></p>
+                <p>{{ submission.course_code }} &middot; Submitted {{ submission.submission_date_text }} &middot; Version {{ submission.version }}</p>
+                {% if submission.current_marks is not none %}
+                <div class="meta-row">
+                    <span class="meta-chip">Marks: {{ submission.current_marks }} / 100</span>
+                    {% if submission.is_late %}<span class="late-badge">Late</span>{% endif %}
+                </div>
+                {% endif %}
+                {% if submission.current_feedback %}
+                <p style="margin-top:.6rem; color:#52657a;"><strong style="color:var(--ink);">Feedback:</strong> {{ submission.current_feedback }}</p>
+                {% endif %}
+            </div>
+            <div class="submission-actions">
+                <a href="{{ url_for('student.download_file', filename=submission.file_path) }}" class="btn-download">Download</a>
+                <a href="{{ url_for('student.submit_assignment', assignment_id=submission.assignment_id) }}" class="btn-edit">Resubmit</a>
+            </div>
+        </div>
+        {% else %}
+        <p class="empty-state">No submissions yet. Open an assignment to upload your first submission.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

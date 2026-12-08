@@ -1,0 +1,205 @@
+﻿{% extends "base.html" %}
+{% block title %}NCoET Learning Platform{% endblock %}
+{% block content %}{% endblock %}
+{% block public_content %}
+<section class="hero">
+    <div class="hero-inner">
+        <div class="hero-copy reveal">
+            <p class="eyebrow">NCoET Kuliyapitiya &middot; IT Faculty</p>
+            <h1>Where academic work feels clear, connected, and purposeful.</h1>
+            <p class="hero-lead">A modern learning workspace for the NCoET IT Faculty. Students submit with confidence, lecturers mark with clarity, and administrators keep the academic process running smoothly &mdash; all in one place.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('auth.register') }}" class="btn-primary">Create your account</a>
+                <a href="{{ url_for('auth.login') }}" class="btn-view">Sign in to workspace</a>
+            </div>
+            <div class="hero-trust">
+                <div class="trust-item">
+                    <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V7l-8-4-8 4v5c0 6 8 10 8 10Z"/></svg></span>
+                    <span>Secure, role-based access for every user</span>
+                </div>
+                <div class="trust-item">
+                    <span class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+                    <span>Track submissions, feedback, and progress</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual reveal">
+            <div class="hero-image-wrap">
+                <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1200&q=75" alt="University students collaborating and studying together" loading="eager">
+            </div>
+            <div class="hero-float-card card-progress">
+                <span class="float-label">Assignment progress</span>
+                <span class="float-value">Submission reviewed</span>
+                <div class="mini-bar"><span></span></div>
+            </div>
+            <div class="hero-float-card card-users">
+                <div class="float-avatars"><span>S</span><span>L</span><span>A</span></div>
+                <div>
+                    <span class="float-label">Built for everyone</span>
+                    <span class="float-value">Students, lecturers, admins</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-inner">
+        <div class="section-header-row reveal">
+            <div>
+                <p class="eyebrow">Why NCoET LMS</p>
+                <h2>Designed around real academic workflows.</h2>
+            </div>
+            <p class="section-lead">Every part of the platform supports the way teaching and learning actually happens &mdash; from assignment briefs to final feedback.</p>
+        </div>
+        <div class="feature-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
+                <h3>Clear assignments</h3>
+                <p>Deadlines, instructions, and file requirements are presented clearly so students always know what to submit and when.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg></div>
+                <h3>Confident submissions</h3>
+                <p>Upload work safely, resubmit when needed, and keep a visible history of every version you have submitted.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 11 3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+                <h3>Meaningful feedback</h3>
+                <p>Lecturers can review work, award marks, and leave feedback that helps students understand how to improve.</p>
+            </div>
+            <div class="feature-card reveal">
+                <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+                <h3>Insight for administrators</h3>
+                <p>Manage courses, people, and reports with a structured overview of activity across the faculty.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-inner">
+        <div class="split">
+            <div class="split-media reveal">
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=75" alt="Students working together on laptops in a bright study space" loading="lazy">
+            </div>
+            <div class="split-content reveal">
+                <p class="eyebrow">For students</p>
+                <h2>A calmer way to stay on top of your work.</h2>
+                <p>Your dashboard brings deadlines, submissions, and feedback together so you can focus on learning instead of chasing information.</p>
+                <ul class="check-list">
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><span>See active assignments and upcoming deadlines at a glance.</span></li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><span>Upload files and resubmit with version history preserved.</span></li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><span>Read marks and lecturer feedback in one place.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-inner">
+        <div class="split reverse">
+            <div class="split-media reveal">
+                <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=1200&q=75" alt="Lecturer guiding students in a modern classroom" loading="lazy">
+            </div>
+            <div class="split-content reveal">
+                <p class="eyebrow">For lecturers &amp; administrators</p>
+                <h2>Structure that supports good teaching.</h2>
+                <p>From course assignments to marking and reporting, the platform keeps academic administration organized and transparent.</p>
+                <ul class="check-list">
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><span>Lecturers manage assignments, review submissions, and record marks.</span></li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><span>Administrators oversee courses, batches, users, and reports.</span></li>
+                    <li><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 5 5L20 7"/></svg></span><span>Role-based access keeps every workspace focused and secure.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-strip">
+    <div class="stats-strip-inner reveal">
+        <div class="stat-block"><span class="stat-num">3</span><span class="stat-desc">Dedicated role workspaces</span></div>
+        <div class="stat-block"><span class="stat-num">1</span><span class="stat-desc">Unified academic platform</span></div>
+        <div class="stat-block"><span class="stat-num">100%</span><span class="stat-desc">Workflow visibility</span></div>
+        <div class="stat-block"><span class="stat-num">24/7</span><span class="stat-desc">Access to your learning records</span></div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-inner">
+        <div class="section-header-row reveal">
+            <div>
+                <p class="eyebrow">How it works</p>
+                <h2>A simple flow from brief to feedback.</h2>
+            </div>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card reveal">
+                <div class="step-num">01</div>
+                <h3>Assignments are published</h3>
+                <p>Lecturers create assignments with clear deadlines, accepted file types, and course details.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-num">02</div>
+                <h3>Students submit their work</h3>
+                <p>Students upload submissions from their dashboard, with room to resubmit when needed.</p>
+            </div>
+            <div class="step-card reveal">
+                <div class="step-num">03</div>
+                <h3>Feedback closes the loop</h3>
+                <p>Marks and comments are recorded so students can learn from every submission.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="section-inner">
+        <div class="section-header-row reveal">
+            <div>
+                <p class="eyebrow">Built for the whole faculty</p>
+                <h2>One platform, three focused experiences.</h2>
+            </div>
+        </div>
+        <div class="role-grid">
+            <div class="role-card reveal">
+                <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=75" alt="Student smiling on campus" loading="lazy">
+                <div class="role-card-body">
+                    <span class="role-tag">Students</span>
+                    <h3>Learn with clarity</h3>
+                    <p>Track assignments, submit work, and review marks and feedback in a personal workspace.</p>
+                </div>
+            </div>
+            <div class="role-card reveal">
+                <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=900&q=75" alt="Lecturer preparing lesson materials" loading="lazy">
+                <div class="role-card-body">
+                    <span class="role-tag">Lecturers</span>
+                    <h3>Teach with structure</h3>
+                    <p>Create assignments, review submissions, and provide feedback without administrative clutter.</p>
+                </div>
+            </div>
+            <div class="role-card reveal">
+                <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=900&q=75" alt="Academic books and organized study environment" loading="lazy">
+                <div class="role-card-body">
+                    <span class="role-tag">Administrators</span>
+                    <h3>Manage with confidence</h3>
+                    <p>Oversee courses, batches, people, and reports with a clear view of academic operations.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="cta-band">
+    <div class="section-inner reveal">
+        <p class="eyebrow" style="color:#9fdace; justify-content:center;">Ready when you are</p>
+        <h2>Bring every assignment into one trusted workspace.</h2>
+        <p>Sign in to continue your work, or create an account to get started with the NCoET Learning Platform.</p>
+        <div class="cta-actions">
+            <a href="{{ url_for('auth.register') }}" class="btn-primary btn-light">Get started</a>
+            <a href="{{ url_for('auth.login') }}" class="btn-primary btn-outline-light">Sign in</a>
+        </div>
+    </div>
+</section>
+{% endblock %}
